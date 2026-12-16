@@ -32,9 +32,12 @@ src/
 ## Где я сейчас
 
 - ✅ Проект создан и залит на GitHub.
-- ⬜ Создать IDEAS.md — все идеи «на потом» только туда, до конца MVP не делать.
-- ⬜ Переписать объяснение Present Simple на английском (первый вариант уже проверен, нужно переписать самому с правилом -s/-es для he/she/it и словами-маркерами).
-- ⬜ Следующий шаг: структура папок, роутинг, layout, страница списка тем, страница урока (2 темы).
+- ✅ IDEAS.md создан — все идеи «на потом» только туда, до конца MVP не делать.
+- ✅ Объяснение Present Simple переписано и проверено (14.12): `src/modules/topics/content-drafts/present-simple.md`. Позже перенести в `content/present-simple.json` (сейчас там `{}`).
+- ✅ Слоистая структура папок (14.12): `app/` (роутер в `app/router`), `pages/`, `modules/*` с `index.ts`, `shared/ui`, `shared/lib`. Разобрал направление зависимостей: верхние слои импортируют нижние, обратно нельзя.
+- ✅ План `claude/` в `.gitignore` — не попадает в публичный репо.
+- ✅ Layout (15–16.12): `src/app/layouts/AppLayout.vue` (шапка, `RouterLink` на /topics и /vocabulary, `RouterView`). `app/index.ts` — именованные экспорты `router`, `AppLayout`. Пустые `index.ts` → `export {}` (oxlint). Тесты: Vitest `App.spec.ts` (с роутером в `global.plugins`) и Playwright `e2e/vue.spec.ts` проходят. Разобрал: почему layout в `app/`, а не в `shared/ui`; unit vs e2e, пирамида тестов; typosquatting.
+- ⬜ Следующий шаг: `pages/TopicsPage.vue` + маршрут `/topics`, редирект `/` → `/topics` (уберёт warning `No match found for "/"`). Вопрос: обычный `import` страницы или `() => import(...)`? Удалить шаблонный `src/stores/counter.ts`. Потом — страница урока (2 темы).
 
 План MVP по неделям: 1) структура, роутинг, список тем и урок; 2) движок тестов + unit-тесты подсчёта баллов; 3) словарик; 4) тест на уровень и остальные темы. После MVP: Docker multistage + nginx (CSP, кэш), CI в GitHub Actions, Kubernetes локально (пробы, service, ingress), Sentry (релизы, source maps, алерты), сбор Web Vitals (RUM).
 

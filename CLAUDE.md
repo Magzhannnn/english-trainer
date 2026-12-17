@@ -37,7 +37,8 @@ src/
 - ✅ Слоистая структура папок (14.12): `app/` (роутер в `app/router`), `pages/`, `modules/*` с `index.ts`, `shared/ui`, `shared/lib`. Разобрал направление зависимостей: верхние слои импортируют нижние, обратно нельзя.
 - ✅ План `claude/` в `.gitignore` — не попадает в публичный репо.
 - ✅ Layout (15–16.12): `src/app/layouts/AppLayout.vue` (шапка, `RouterLink` на /topics и /vocabulary, `RouterView`). `app/index.ts` — именованные экспорты `router`, `AppLayout`. Пустые `index.ts` → `export {}` (oxlint). Тесты: Vitest `App.spec.ts` (с роутером в `global.plugins`) и Playwright `e2e/vue.spec.ts` проходят. Разобрал: почему layout в `app/`, а не в `shared/ui`; unit vs e2e, пирамида тестов; typosquatting.
-- ⬜ Следующий шаг: `pages/TopicsPage.vue` + маршрут `/topics`, редирект `/` → `/topics` (уберёт warning `No match found for "/"`). Вопрос: обычный `import` страницы или `() => import(...)`? Удалить шаблонный `src/stores/counter.ts`. Потом — страница урока (2 темы).
+- ✅ Страница тем и роутинг (17.12): `pages/TopicsPage.vue` (lazy `() => import`), редирект `/` → `{ name: 'topics' }`, `counter.ts` удалён. Модуль `topics`: тип `Topic` + `TopicLevel` (union), данные в `content/topics.ts` (2 темы: present-simple, past-simple), `getTopics()` — страница не знает про источник данных. Разобрал: static vs dynamic import, code splitting, `defineAsyncComponent`, чанки после релиза (`vite:preloadError`, `index.html` no-cache); redirect и ошибка TS про `children` (discriminated union); почему JSON не проверяется типами.
+- ⬜ Следующий шаг: закоммитить и запушить topics (если ещё нет). Сгруппировать темы на странице по уровням (заголовок уровня → темы). По желанию: `getTopics(): readonly Topic[]`. Потом — страница урока `/topics/:slug` (Present Simple + Past Simple). Темы вне MVP (conditionals, passive, past perfect, should) — в IDEAS.md.
 
 План MVP по неделям: 1) структура, роутинг, список тем и урок; 2) движок тестов + unit-тесты подсчёта баллов; 3) словарик; 4) тест на уровень и остальные темы. После MVP: Docker multistage + nginx (CSP, кэш), CI в GitHub Actions, Kubernetes локально (пробы, service, ingress), Sentry (релизы, source maps, алерты), сбор Web Vitals (RUM).
 
@@ -45,6 +46,7 @@ src/
 
 - Код пишу я сам. Ты объясняешь, что сделать и зачем, даёшь подсказки и делаешь ревью. Готовый код целиком — только если прошу или застрял после подсказки.
 - Один шаг за раз. Сессия — 30–45 минут. В конце сессии — что сделано и 1–3 шага на следующий раз.
+- Следи за временем сам: в начале сессии спроси/зафиксируй время старта; когда сессия подходит к ~30 минутам или закрыт 1 крупный шаг — сам предложи остановиться (итог + шаги на завтра + обновить «Где я сейчас»), даже если я хочу продолжать.
 - На ревью связывай с принципами, которые я учу: SOLID, GRASP (High Cohesion, Low Coupling, Information Expert, Controller, Protected Variations), антипаттерны (God Component, Copy-Paste, Magic Numbers, Prop Drilling, Circular Dependency).
 - Когда я пишу контент на английском — исправляй ошибки таблицей «было → правильно → почему» и давай исправленную версию.
 - Ошибки терминала присылаю текстом — объясняй причину простыми словами.

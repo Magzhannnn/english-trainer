@@ -6,7 +6,7 @@ import { RouterLink, RouterView } from 'vue-router'
   <header>
     <h1>English Trainer</h1>
     <nav>
-      <RouterLink to="/topics">Topics</RouterLink>
+      <RouterLink :to="{ name: 'topics' }">Topics</RouterLink>
     </nav>
   </header>
   <main>

@@ -7,7 +7,6 @@ import { RouterLink, RouterView } from 'vue-router'
     <h1>English Trainer</h1>
     <nav>
       <RouterLink to="/topics">Topics</RouterLink>
-      <RouterLink to="/vocabulary">Vocabulary</RouterLink>
     </nav>
   </header>
   <main>

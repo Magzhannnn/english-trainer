@@ -11,4 +11,9 @@ export const topics: Topic[] = [
     title: 'Past Simple',
     level: 'elementary',
   },
+  {
+    slug: 'present-continuous',
+    title: 'Present Continuous',
+    level: 'beginner',
+  },
 ]

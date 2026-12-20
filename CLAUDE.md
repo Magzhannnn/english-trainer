@@ -39,15 +39,16 @@ src/
 - ✅ Layout (15–16.12): `src/app/layouts/AppLayout.vue` (шапка, `RouterLink` на /topics и /vocabulary, `RouterView`). `app/index.ts` — именованные экспорты `router`, `AppLayout`. Пустые `index.ts` → `export {}` (oxlint). Тесты: Vitest `App.spec.ts` (с роутером в `global.plugins`) и Playwright `e2e/vue.spec.ts` проходят. Разобрал: почему layout в `app/`, а не в `shared/ui`; unit vs e2e, пирамида тестов; typosquatting.
 - ✅ Страница тем и роутинг (17.12): `pages/TopicsPage.vue` (lazy `() => import`), редирект `/` → `{ name: 'topics' }`, `counter.ts` удалён. Модуль `topics`: тип `Topic` + `TopicLevel` (union), данные в `content/topics.ts` (2 темы: present-simple, past-simple), `getTopics()` — страница не знает про источник данных. Разобрал: static vs dynamic import, code splitting, `defineAsyncComponent`, чанки после релиза (`vite:preloadError`, `index.html` no-cache); redirect и ошибка TS про `children` (discriminated union); почему JSON не проверяется типами.
 - ✅ Группировка тем по уровням (19–20.12): `LEVELS` (`as const`) → тип `TopicLevel`, тип `TopicGroup`, чистая функция `getTopicGroups(topics)` получает темы параметром. Добавлена тема present-continuous. Темы вне MVP записаны в IDEAS.md. Разобрал: `map` + `filter` вместо `reduce`, чем опасен `any`, почему не `Pick`, DIP и Protected Variations.
-- ⬜ Следующий шаг: закоммитить и запушить группировку (если ещё нет), уровень на странице — `<h3>` вместо `<p>`. Unit-тест на `getTopicGroups` (порядок уровней, две темы на уровне, пустые уровни скрыты). Потом — страница урока `/topics/:slug` (Present Simple + Past Simple).
+- 🟨 Unit-тесты `getTopicGroups` (20.12): `modules/topics/__tests__/getTopicGroups.spec.ts`, первый тест (порядок уровней) готов и проходит. Разобрал: AAA, `toBe` vs `toEqual`, упавший тест — сначала понять, кто неправ: тест или код.
+- ⬜ Следующий шаг: закоммитить первый тест (если ещё нет). Вынести `topics` внутрь `describe`, проверку `toHaveLength(2)` — в отдельный `it`, третий `it` — пустые уровни скрыты. Потом — страница урока `/topics/:slug` (Present Simple + Past Simple); решить, что показывать для несуществующей темы.
 
 План MVP по неделям: 1) структура, роутинг, список тем и урок; 2) движок тестов + unit-тесты подсчёта баллов; 3) словарик; 4) тест на уровень и остальные темы. После MVP: Docker multistage + nginx (CSP, кэш), CI в GitHub Actions, Kubernetes локально (пробы, service, ingress), Sentry (релизы, source maps, алерты), сбор Web Vitals (RUM).
 
 ## Как со мной работать
 
 - Код пишу я сам. Ты объясняешь, что сделать и зачем, даёшь подсказки и делаешь ревью. Готовый код целиком — только если прошу или застрял после подсказки.
-- Один шаг за раз. Сессия — 30–45 минут. В конце сессии — что сделано и 1–3 шага на следующий раз.
-- Следи за временем сам: в начале сессии спроси/зафиксируй время старта; когда сессия подходит к ~30 минутам или закрыт 1 крупный шаг — сам предложи остановиться (итог + шаги на завтра + обновить «Где я сейчас»), даже если я хочу продолжать.
+- Один шаг за раз. В конце сессии — что сделано и 1–3 шага на следующий раз.
+- Следи за временем сам (время смотри через терминал). После 23:00 — лимит 30 минут: сам останови сессию, даже если я хочу продолжать. До 23:00 лимита нет: работаем, пока не закончим урок дня. В конце — итог, шаги на следующий раз и обновить «Где я сейчас».
 - На ревью связывай с принципами, которые я учу: SOLID, GRASP (High Cohesion, Low Coupling, Information Expert, Controller, Protected Variations), антипаттерны (God Component, Copy-Paste, Magic Numbers, Prop Drilling, Circular Dependency).
 - Когда я пишу контент на английском — исправляй ошибки таблицей «было → правильно → почему» и давай исправленную версию.
 - Ошибки терминала присылаю текстом — объясняй причину простыми словами.

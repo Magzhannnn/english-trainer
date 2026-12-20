@@ -13,6 +13,12 @@ const router = createRouter({
       name: 'topics',
       component: () => import('@/pages/TopicsPage.vue'),
     },
+    {
+      path: '/topics/:slug',
+      name: 'topic',
+      component: () => import('@/pages/TopicPage.vue'),
+      props: true,
+    },
   ],
 })
 

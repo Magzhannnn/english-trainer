@@ -46,17 +46,17 @@ describe('getTopicGroups', () => {
       },
     ])
 
-    const elementaryData = result[0]
-
-    expect(elementaryData).toEqual({
-      level: 'elementary',
-      topics: [
-        {
-          slug: 'past-simple',
-          title: 'Past Simple',
-          level: 'elementary',
-        },
-      ],
-    })
+    expect(result).toEqual([
+      {
+        level: 'elementary',
+        topics: [
+          {
+            slug: 'past-simple',
+            title: 'Past Simple',
+            level: 'elementary',
+          },
+        ],
+      },
+    ])
   })
 })

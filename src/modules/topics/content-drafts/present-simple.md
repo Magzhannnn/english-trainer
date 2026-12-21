@@ -5,7 +5,7 @@ Time expressions: always, usually, often, sometimes, never, every day.
 
 Rule: with he / she / it we add -s to the verb (she works).
 
-- after -s, -sh, -ch, -x, -o we add -es (he watсhes, she goes)
+- after -s, -sh, -ch, -x, -o we add -es (he watches, she goes)
 - consonant + y -> -ies (she studies)
 - have -> has
 

@@ -4,14 +4,13 @@
   "timeExpressions": ["always", "usually", "often", "sometimes", "never", "every day"],
   "rules": [
     "With he / she / it we add -s to the verb (she works).",
-    "With he / she / it + doesn't + verb (she doesn't sleep).",
     "With he / she / it + is / isn't (she is / isn't hungry).",
     "With I + am / am not (I am / am not tired).",
-    "With you / we / they + are / aren't (We are / aren't happy/).",
-    "After -s, -sh, -ch, -x, -o we add -es (he watches, she goes)",
-    "Consonant + y → -ies (she studies)",
-    "have → has",
-    "After do / does / don't / doesn't we use the base verb: He doesn't work (not \"works\")"
+    "With you / we / they + are / aren't (we are / aren't happy).",
+    "After -s, -sh, -ch, -x, -o we add -es (he watches, she goes).",
+    "Consonant + y → -ies (she studies).",
+    "Have → has (she has).",
+    "After do / does / don't / doesn't we use the base verb: He doesn't work (not \"works\")."
   ],
   "sections": [
     {

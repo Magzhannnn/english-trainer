@@ -7,8 +7,7 @@ describe('loadLesson', () => {
 
     const result = await loadLesson(slug)
 
-    // expect(result.topicSlug).toEqual('present-simple') // это я сделал
-    expect(result).toMatchObject({ topicSlug: 'present-simple' }) // это твое
+    expect(result).toMatchObject({ topicSlug: 'present-simple' })
   })
 
   it('returns undefined for unknown slug', async () => {

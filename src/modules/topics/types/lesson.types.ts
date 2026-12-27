@@ -1,4 +1,6 @@
-export type SentenceKind = 'positive' | 'negative' | 'question'
+import type { SENTENCE_KINDS } from '../constant'
+
+export type SentenceKind = (typeof SENTENCE_KINDS)[number]
 
 export interface Example {
   kind: SentenceKind

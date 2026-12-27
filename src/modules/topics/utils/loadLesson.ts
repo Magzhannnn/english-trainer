@@ -1,11 +1,20 @@
 import type { Lesson } from '../types/lesson.types'
+import { isLesson } from './isLesson'
 
 export async function loadLesson(slug: string): Promise<Lesson | undefined> {
-  try {
-    const result = await import(`../content/${slug}.json`)
+  let data: unknown
 
-    return result.default as Lesson //TODO: validate
+  try {
+    const module = await import(`../content/${slug}.json`)
+    data = module.default
   } catch {
     return undefined
   }
+
+  if (!isLesson(data)) {
+    console.error(`Invalid lesson data: ${slug}`, data)
+    return undefined
+  }
+
+  return data
 }

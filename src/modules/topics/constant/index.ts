@@ -6,3 +6,5 @@ export const LEVELS = [
   'upper-intermediate',
   'advanced',
 ] as const
+
+export const SENTENCE_KINDS = ['positive', 'negative', 'question'] as const

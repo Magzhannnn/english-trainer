@@ -1,18 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import LessonView from '../components/LessonView.vue'
-import type { Lesson } from '../types/lesson.types'
-
-function createLesson(overrides: Partial<Lesson> = {}): Lesson {
-  return {
-    topicSlug: 'present-simple',
-    intro: 'Test intro',
-    timeExpressions: ['always'],
-    rules: ['Test rule.'],
-    sections: [{ title: 'Section title', examples: [{ kind: 'positive', text: 'I go to work.' }] }],
-    ...overrides,
-  }
-}
+import { createLesson } from './factories.ts'
 
 describe('LessonView', () => {
   it('renders lessonView component', () => {

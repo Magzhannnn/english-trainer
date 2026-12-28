@@ -1,0 +1,54 @@
+{
+  "topicSlug": "past-simple",
+  "intro": "We use it for finished actions in the past.",
+  "timeExpressions": [
+    "yesterday",
+    "last night",
+    "last week / month / year",
+    "two hours / days / months / years ago"
+  ],
+  "rules": [
+    "Regular verbs: we add -ed (work → worked, watch → watched).",
+    "Verbs ending in -e: we add -d (live → lived).",
+    "Consonant + y → -ied (study → studied), but play → played.",
+    "Irregular verbs have their own past form (go → went, see → saw).",
+    "In negatives and questions we use did / didn't + base verb: She didn't go (not \"went\").",
+    "To be: I / he / she / it → was, you / we / they → were."
+  ],
+  "sections": [
+    {
+      "title": "Action verbs",
+      "examples": [
+        {
+          "kind": "positive",
+          "text": "I watched a movie yesterday."
+        },
+        {
+          "kind": "negative",
+          "text": "I didn't go to the gym yesterday."
+        },
+        {
+          "kind": "question",
+          "text": "Did you speak English at work yesterday?"
+        }
+      ]
+    },
+    {
+      "title": "To be",
+      "examples": [
+        {
+          "kind": "positive",
+          "text": "I was at home yesterday."
+        },
+        {
+          "kind": "negative",
+          "text": "You weren't angry."
+        },
+        {
+          "kind": "question",
+          "text": "Was he a student?"
+        }
+      ]
+    }
+  ]
+}
